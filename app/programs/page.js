@@ -82,135 +82,137 @@ export default function Programs() {
 
     return (
         <main className="min-h-screen flex flex-col overflow-x-hidden">
-            <Navbar />
+            <div className="relative z-10 bg-[#F9F8F6] mb-[800px] md:mb-[500px] shadow-2xl">
+                <Navbar />
 
-            {/* Header */}
-            <section className="pt-40 pb-20 border-b border-neutral-100">
-                <div className="container mx-auto px-6 md:px-12 text-center">
-                    <SlideUp>
-                        <h1 className="mb-6 text-balance">Curated Curriculums</h1>
-                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-light leading-relaxed">
-                            ELV8S offers focused programs that combine real-world experience, structured learning, and practical tools.
-                        </p>
-                    </SlideUp>
-                </div>
-            </section>
-
-            {/* Programs Grid */}
-            <section className="py-24">
-                <div className="container mx-auto px-6 md:px-12 space-y-24">
-                    {programs.map((program, index) => (
-                        <FadeIn key={program.id} delay={index * 0.1}>
-                            <div className="group relative rounded-[2.5rem] overflow-hidden bg-white shadow-2xl shadow-neutral-200/50 border border-neutral-100 transition-all duration-500 hover:-translate-y-1">
-                                <div className="grid lg:grid-cols-12 gap-0">
-
-                                    {/* Visual Side */}
-                                    <div className={`lg:col-span-4 relative min-h-[300px] lg:min-h-full bg-primary-950 p-10 flex flex-col justify-between overflow-hidden group`}>
-                                        <img
-                                            src={`/images/program-${program.id}.png`}
-                                            alt={program.title}
-                                            className="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-110"
-                                        />
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${program.theme} opacity-80 transition-opacity duration-500 group-hover:opacity-60`} />
-
-                                        <div className="relative z-10">
-                                            <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 mb-8 group-hover:scale-110 transition-transform duration-500">
-                                                <program.icon className="w-7 h-7 text-white" />
-                                            </div>
-                                            <h2 className="text-white text-3xl mb-3 leading-tight font-heading">{program.title}</h2>
-                                            <p className="text-white/60 font-medium tracking-wide text-sm text-white font-accent">{program.subtitle}</p>
-                                        </div>
-
-                                        <div className="relative z-10 pt-12 hidden lg:block">
-                                            <p className="text-white/40 text-xs uppercase tracking-widest text-white font-accent">Recommended For:</p>
-                                            <p className="text-white/80 text-sm mt-2 leading-relaxed text-white font-sans">{program.whoFor}</p>
-                                        </div>
-                                    </div>
-                                    {/* Content Side */}
-                                    <div className="lg:col-span-8 p-10 lg:p-16 flex flex-col justify-center">
-                                        <div className="mb-10">
-                                            <h3 className="text-lg font-bold text-primary-900 mb-4 font-heading">What it covers</h3>
-                                            <div className="grid sm:grid-cols-2 gap-y-3 gap-x-8">
-                                                {program.features.map((feature, i) => (
-                                                    <div key={i} className="flex items-start gap-3">
-                                                        <Check className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" />
-                                                        <span className="text-neutral-700 text-sm leading-relaxed font-sans">{feature}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        <div className="mb-10 bg-neutral-50 p-6 rounded-2xl border border-neutral-100">
-                                            <h3 className="text-sm font-bold text-primary-900 uppercase tracking-wider mb-4 font-heading">Outcomes</h3>
-                                            <ul className="space-y-2">
-                                                {program.outcomes.map((outcome, i) => (
-                                                    <li key={i} className="text-neutral-600 text-sm flex items-center gap-2 font-sans">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-secondary-start" />
-                                                        {outcome}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-
-                                        <div className="flex items-center gap-6">
-                                            <Button size="lg" className="shadow-lg shadow-primary-900/5 font-heading">
-                                                {program.cta}
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </FadeIn>
-                    ))}
-                </div>
-            </section >
-
-            {/* Custom Programs */}
-            < section className="py-24 bg-primary-950 text-white relative overflow-hidden" >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-800/50 to-transparent" />
-                <div className="container mx-auto px-6 md:px-12 relative z-10">
-                    <div className="grid lg:grid-cols-2 gap-16 items-center">
+                {/* Header */}
+                <section className="pt-40 pb-20 border-b border-neutral-100">
+                    <div className="container mx-auto px-6 md:px-12 text-center">
                         <SlideUp>
-                            <h2 className="text-white mb-6">Custom & Industry-Focused Programs</h2>
-                            <p className="text-white/70 text-lg mb-8 font-light leading-relaxed">
-                                We are continually expanding ELV8S into tailored programs for specific sectors and organizations.
+                            <h1 className="mb-6 text-balance">Curated Curriculums</h1>
+                            <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-light leading-relaxed">
+                                ELV8S offers focused programs that combine real-world experience, structured learning, and practical tools.
                             </p>
-                            <div className="grid sm:grid-cols-2 gap-6 mb-10">
-                                <div>
-                                    <h4 className="text-accent-500 font-bold mb-4 uppercase tracking-wider text-sm">Industries</h4>
-                                    <ul className="space-y-2 text-white/80">
-                                        <li>Manufacturing</li>
-                                        <li>Healthcare</li>
-                                        <li>Banking & Financial Services</li>
-                                        <li>Technology & Digital Products</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h4 className="text-accent-500 font-bold mb-4 uppercase tracking-wider text-sm">For Organizations</h4>
-                                    <ul className="space-y-2 text-white/80">
-                                        <li>Onboard new hires effectively</li>
-                                        <li>Upgrade existing team skills</li>
-                                        <li>Integrate AI into processes</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <Button variant="white" size="lg">
-                                Contact Us for Custom Training
-                            </Button>
                         </SlideUp>
-
-                        <ScaleIn delay={0.2}>
-                            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-10">
-                                <Layers className="w-12 h-12 text-accent-500 mb-6" />
-                                <h3 className="text-2xl text-white mb-4">Tailored to Your Needs</h3>
-                                <p className="text-white/60 leading-relaxed">
-                                    "ELV8S helped us redesign our onboarding process, resulting in 40% faster ramp-up times for new analysts."
-                                </p>
-                            </div>
-                        </ScaleIn>
                     </div>
-                </div>
-            </section >
+                </section>
+
+                {/* Programs Grid */}
+                <section className="py-24">
+                    <div className="container mx-auto px-6 md:px-12 space-y-24">
+                        {programs.map((program, index) => (
+                            <FadeIn key={program.id} delay={index * 0.1}>
+                                <div className="group relative rounded-[2.5rem] overflow-hidden bg-white shadow-2xl shadow-neutral-200/50 border border-neutral-100 transition-all duration-500 hover:-translate-y-1">
+                                    <div className="grid lg:grid-cols-12 gap-0">
+
+                                        {/* Visual Side */}
+                                        <div className={`lg:col-span-4 relative min-h-[300px] lg:min-h-full bg-primary-950 p-10 flex flex-col justify-between overflow-hidden group`}>
+                                            <img
+                                                src={`/images/program-${program.id}.png`}
+                                                alt={program.title}
+                                                className="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-110"
+                                            />
+                                            <div className={`absolute inset-0 bg-gradient-to-br ${program.theme} opacity-80 transition-opacity duration-500 group-hover:opacity-60`} />
+
+                                            <div className="relative z-10">
+                                                <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 mb-8 group-hover:scale-110 transition-transform duration-500">
+                                                    <program.icon className="w-7 h-7 text-white" />
+                                                </div>
+                                                <h2 className="text-white text-3xl mb-3 leading-tight font-heading">{program.title}</h2>
+                                                <p className="text-white/60 font-medium tracking-wide text-sm text-white font-accent">{program.subtitle}</p>
+                                            </div>
+
+                                            <div className="relative z-10 pt-12 hidden lg:block">
+                                                <p className="text-white/40 text-xs uppercase tracking-widest text-white font-accent">Recommended For:</p>
+                                                <p className="text-white/80 text-sm mt-2 leading-relaxed text-white font-sans">{program.whoFor}</p>
+                                            </div>
+                                        </div>
+                                        {/* Content Side */}
+                                        <div className="lg:col-span-8 p-10 lg:p-16 flex flex-col justify-center">
+                                            <div className="mb-10">
+                                                <h3 className="text-lg font-bold text-primary-900 mb-4 font-heading">What it covers</h3>
+                                                <div className="grid sm:grid-cols-2 gap-y-3 gap-x-8">
+                                                    {program.features.map((feature, i) => (
+                                                        <div key={i} className="flex items-start gap-3">
+                                                            <Check className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" />
+                                                            <span className="text-neutral-700 text-sm leading-relaxed font-sans">{feature}</span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="mb-10 bg-neutral-50 p-6 rounded-2xl border border-neutral-100">
+                                                <h3 className="text-sm font-bold text-primary-900 uppercase tracking-wider mb-4 font-heading">Outcomes</h3>
+                                                <ul className="space-y-2">
+                                                    {program.outcomes.map((outcome, i) => (
+                                                        <li key={i} className="text-neutral-600 text-sm flex items-center gap-2 font-sans">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-secondary-start" />
+                                                            {outcome}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+
+                                            <div className="flex items-center gap-6">
+                                                <Button size="lg" className="shadow-lg shadow-primary-900/5 font-heading">
+                                                    {program.cta}
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </FadeIn>
+                        ))}
+                    </div>
+                </section >
+
+                {/* Custom Programs */}
+                < section className="py-24 bg-primary-950 text-white relative overflow-hidden" >
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-800/50 to-transparent" />
+                    <div className="container mx-auto px-6 md:px-12 relative z-10">
+                        <div className="grid lg:grid-cols-2 gap-16 items-center">
+                            <SlideUp>
+                                <h2 className="text-white mb-6">Custom & Industry-Focused Programs</h2>
+                                <p className="text-white/70 text-lg mb-8 font-light leading-relaxed">
+                                    We are continually expanding ELV8S into tailored programs for specific sectors and organizations.
+                                </p>
+                                <div className="grid sm:grid-cols-2 gap-6 mb-10">
+                                    <div>
+                                        <h4 className="text-accent-500 font-bold mb-4 uppercase tracking-wider text-sm">Industries</h4>
+                                        <ul className="space-y-2 text-white/80">
+                                            <li>Manufacturing</li>
+                                            <li>Healthcare</li>
+                                            <li>Banking & Financial Services</li>
+                                            <li>Technology & Digital Products</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 className="text-accent-500 font-bold mb-4 uppercase tracking-wider text-sm">For Organizations</h4>
+                                        <ul className="space-y-2 text-white/80">
+                                            <li>Onboard new hires effectively</li>
+                                            <li>Upgrade existing team skills</li>
+                                            <li>Integrate AI into processes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <Button variant="white" size="lg">
+                                    Contact Us for Custom Training
+                                </Button>
+                            </SlideUp>
+
+                            <ScaleIn delay={0.2}>
+                                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-10">
+                                    <Layers className="w-12 h-12 text-accent-500 mb-6" />
+                                    <h3 className="text-2xl text-white mb-4">Tailored to Your Needs</h3>
+                                    <p className="text-white/60 leading-relaxed">
+                                        "ELV8S helped us redesign our onboarding process, resulting in 40% faster ramp-up times for new analysts."
+                                    </p>
+                                </div>
+                            </ScaleIn>
+                        </div>
+                    </div>
+                </section >
+            </div>
 
             <Footer />
             <Chatbot />

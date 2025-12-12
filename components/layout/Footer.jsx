@@ -3,7 +3,7 @@ import { Facebook, Twitter, Linkedin, Instagram, ArrowUpRight } from "lucide-rea
 
 export function Footer() {
     return (
-        <footer className="bg-primary-950 text-white py-24 border-t border-white/5">
+        <footer className="fixed bottom-0 left-0 w-full z-0 bg-primary-950 text-white py-24 border-t border-white/5">
             <div className="container mx-auto px-6 md:px-12">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
                     <div className="md:col-span-4">
